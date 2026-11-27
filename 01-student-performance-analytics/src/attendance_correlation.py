@@ -144,7 +144,11 @@ def analyze_attendance_performance_relationship(
 
     # Pearson & Spearman correlations
     pearson_r = float(valid_df[attendance_col].corr(valid_df[score_col], method="pearson"))
-    spearman_rho = float(valid_df[attendance_col].corr(valid_df[score_col], method="spearman"))
+    try:
+        spearman_rho = float(valid_df[attendance_col].corr(valid_df[score_col], method="spearman"))
+    except (ImportError, ModuleNotFoundError):
+        # Native rank-based Pearson correlation mathematically equivalent to Spearman rho without external dependencies
+        spearman_rho = float(valid_df[attendance_col].rank().corr(valid_df[score_col].rank(), method="pearson"))
 
     # Linear regression fit (y = slope * x + intercept)
     x_mean = float(np.mean(x))
