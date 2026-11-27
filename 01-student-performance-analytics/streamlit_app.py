@@ -114,7 +114,7 @@ def main() -> None:
             help="Mean academic score across all evaluated subjects.",
         )
     with col3:
-        overall_pass_pct = pass_rates.get("overall_average", 0.0)
+        overall_pass_pct = pass_rates.get("overall_pass_rate", pass_rates.get("overall_average", 0.0))
         st.metric(
             label="Overall Pass Rate",
             value=f"{overall_pass_pct:.1f}%",
